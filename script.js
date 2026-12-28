@@ -10,3 +10,16 @@
   }
   document.querySelectorAll('.dom').forEach(function(b){b.addEventListener('click',function(){pick(b)})});
 })();
+
+/* Lightbox for career photos */
+(function(){
+  var dlg=document.querySelector('.lightbox'); if(!dlg||!dlg.showModal) return;
+  var img=dlg.querySelector('img'), cap=dlg.querySelector('figcaption');
+  document.querySelectorAll('a[data-lightbox]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      ev.preventDefault(); img.src=a.getAttribute('href'); img.alt=a.dataset.caption||''; cap.textContent=a.dataset.caption||''; dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click',function(ev){ if(ev.target===dlg||ev.target.classList.contains('lb-close')) dlg.close(); });
+  dlg.addEventListener('close',function(){ img.removeAttribute('src'); });
+})();
